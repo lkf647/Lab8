@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab8-XXX-XXX.html</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            perspective: 1200px;
+            overflow: hidden;
+        }
+        .carousel {
+            width: 300px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateX 24s infinite linear;
+        }
+        .carousel .item {
+            position: absolute;
+            width: 300px;
+            height: 200px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,255,255,0.3);
+            transition: all 0.5s ease;
+            backface-visibility: hidden;
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+        }
+        .carousel .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .carousel:hover {
+            animation-play-state: paused;
+        }
+        .carousel:hover .item {
+            border-color: rgba(0,255,255,0.8);
+            box-shadow: 0 0 30px rgba(0,255,255,0.6);
+        }
+
+        /* 6张图绕X轴3D排列，均匀分布 */
+        .item1 { transform: rotateX(0deg) translateZ(260px); }
+        .item2 { transform: rotateX(60deg) translateZ(260px); }
+        .item3 { transform: rotateX(120deg) translateZ(260px); }
+        .item4 { transform: rotateX(180deg) translateZ(260px); }
+        .item5 { transform: rotateX(240deg) translateZ(260px); }
+        .item6 { transform: rotateX(300deg) translateZ(260px); }
+
+        /* 旋转6圈动画（2160°=6×360°） */
+        @keyframes rotateX {
+            from { transform: rotateX(0deg); }
+            to { transform: rotateX(2160deg); }
+        }
+        h1 {
+            position: absolute;
+            top: 30px;
+            color: #fff;
+            font-family: "Microsoft YaHei", sans-serif;
+            text-shadow: 0 0 10px rgba(0,255,255,0.8);
+        }
+    </style>
+</head>
+<body>
+    <h1>烟台理工学院3D校园相册</h1>
+    <div class="carousel">
+        <div class="item item1">
+            <img src="https://picsum.photos/seed/ytlg1/300/200" alt="校园1" onerror="this.parentElement.innerHTML='烟台理工1'">
+        </div>
+        <div class="item item2">
+            <img src="https://picsum.photos/seed/ytlg2/300/200" alt="校园2" onerror="this.parentElement.innerHTML='烟台理工2'">
+        </div>
+        <div class="item item3">
+            <img src="https://picsum.photos/seed/ytlg3/300/200" alt="校园3" onerror="this.parentElement.innerHTML='烟台理工3'">
+        </div>
+        <div class="item item4">
+            <img src="https://picsum.photos/seed/ytlg4/300/200" alt="校园4" onerror="this.parentElement.innerHTML='烟台理工4'">
+        </div>
+        <div class="item item5">
+            <img src="https://picsum.photos/seed/ytlg5/300/200" alt="校园5" onerror="this.parentElement.innerHTML='烟台理工5'">
+        </div>
+        <div class="item item6">
+            <img src="https://picsum.photos/seed/ytlg6/300/200" alt="校园6" onerror="this.parentElement.innerHTML='烟台理工6'">
+        </div>
+    </div>
+</body>
+</html>
